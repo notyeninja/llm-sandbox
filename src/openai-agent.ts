@@ -1,5 +1,7 @@
-import { Agent, run, tool } from "@openai/agents"
+import { Agent,type AgentInputItem, run, tool } from "@openai/agents"
 import { z } from 'zod'
+
+let chatHistory:AgentInputItem[] = [];
 
 const weatherSchema = z.object({
     city: z.string().describe('A city'),
@@ -11,6 +13,7 @@ const getWeather = tool({
     description: 'Return the weather for a given city',
     parameters: weatherSchema,
     async execute({ city }) {
+        console.log(`Inside the weather tool, city: ${city}`)
         return `20 F`
     }
 })
@@ -23,7 +26,8 @@ const agent = new Agent({
 })
 
 export async function askAgent(q: string): Promise<any> {
-    const result =  await run(agent, q)
-    
+
+    const result =  await run(agent, [...chatHistory, {role: 'user', content: q}])
+    chatHistory = result.history
     return result.finalOutput;
 }
