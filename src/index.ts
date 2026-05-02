@@ -1,5 +1,6 @@
 import * as readline from "node:readline/promises";
 import { runLLM } from "./llm.ts";
+import { askAgent } from "./openai-agent.ts";
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -25,7 +26,7 @@ async function main() {
             break;
         }
 
-        const response = await runLLM({ messages: input})
+        const response = await askAgent(input)
         console.log(`AI: ${response}`)
         console.log(`\n\n`)
     }

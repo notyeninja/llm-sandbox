@@ -1,5 +1,10 @@
 import { openai, openAIInstructions } from "./openai-model.ts"
 
+/**
+ *  OpenAI utilization using simple Responses API
+ */
+
+
 export interface llmMessageInput {
     messages: any
 }

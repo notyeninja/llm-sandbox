@@ -10,8 +10,10 @@
     "start": "node ./src/index.ts"
   },
   "dependencies": {
+    "@openai/agents": "^0.8.5",
     "dotenv": "^17.4.2",
-    "openai": "^6.34.0"
+    "openai": "^6.34.0",
+    "zod": "^4.3.6"
   },
   "volta": {
     "node": "25.9.0",
